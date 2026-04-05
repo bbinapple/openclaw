@@ -1,4 +1,4 @@
-import type { StreamFn } from "@mariozechner/pi-agent-core";
+import type { Agent, StreamFn } from "@mariozechner/pi-agent-core";
 import type { SimpleStreamOptions } from "@mariozechner/pi-ai";
 import { streamSimple } from "@mariozechner/pi-ai";
 import type { SettingsManager } from "@mariozechner/pi-coding-agent";
@@ -196,6 +196,15 @@ export function resolveAgentTransportOverride(params: {
     return undefined;
   }
   return resolveSupportedTransport(params.effectiveExtraParams?.transport);
+}
+
+export function applyAgentTransportOverride(
+  agent: Pick<Agent, "transport">,
+  transport: SupportedTransport | undefined,
+): void {
+  if (transport && agent.transport !== transport) {
+    agent.transport = transport;
+  }
 }
 
 function createStreamFnWithExtraParams(

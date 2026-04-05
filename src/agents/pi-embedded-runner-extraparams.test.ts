@@ -54,6 +54,7 @@ import {
   isAnthropicBedrockModel,
 } from "./pi-embedded-runner/bedrock-stream-wrappers.js";
 import {
+  applyAgentTransportOverride,
   applyExtraParamsToAgent,
   resolveAgentTransportOverride,
   resolveExtraParams,
@@ -1933,6 +1934,14 @@ describe("applyExtraParamsToAgent", () => {
         effectiveExtraParams,
       }),
     ).toBeUndefined();
+  });
+
+  it("mutates agent.transport directly for runtime overrides", () => {
+    const agent = { transport: "sse" as const };
+
+    applyAgentTransportOverride(agent, "websocket");
+
+    expect(agent.transport).toBe("websocket");
   });
 
   it("strips prototype pollution keys from extra params overrides", () => {

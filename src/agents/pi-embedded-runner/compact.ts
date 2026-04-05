@@ -99,7 +99,11 @@ import {
 } from "./compaction-safety-timeout.js";
 import { runContextEngineMaintenance } from "./context-engine-maintenance.js";
 import { buildEmbeddedExtensionFactories } from "./extensions.js";
-import { applyExtraParamsToAgent, resolveAgentTransportOverride } from "./extra-params.js";
+import {
+  applyAgentTransportOverride,
+  applyExtraParamsToAgent,
+  resolveAgentTransportOverride,
+} from "./extra-params.js";
 import { getDmHistoryLimitFromSessionKey, limitHistoryTurns } from "./history.js";
 import { resolveGlobalLane, resolveSessionLane } from "./lanes.js";
 import { log } from "./logger.js";
@@ -804,7 +808,7 @@ export async function compactEmbeddedPiSessionDirect(
         effectiveExtraParams,
       });
       if (agentTransportOverride && session.agent.transport !== agentTransportOverride) {
-        session.agent.setTransport(agentTransportOverride);
+        applyAgentTransportOverride(session.agent, agentTransportOverride);
       }
 
       try {
